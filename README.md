@@ -8,7 +8,7 @@ The predictor has Undergraduate and Postgraduate sections. Undergraduate offers 
 
 Requirements: Node.js 20+, Python 3.11+, and PostgreSQL.
 
-1. Create a PostgreSQL database named `collegecompass`. Set `DATABASE_URL` if your local connection differs from `postgresql+psycopg2://a1989@localhost:5432/collegecompass`.
+1. Create a PostgreSQL database named `collegecompass`. Set `DATABASE_URL` if your local connection differs from `postgresql+psycopg://a1989@localhost:5432/collegecompass`.
 2. From the project root, install the API dependencies and start the backend:
 
    ```sh
