@@ -31,4 +31,15 @@ Requirements: Node.js 20+, Python 3.11+, and PostgreSQL.
 
 For a production build, run `npm run build`; the FastAPI app serves the generated `dist` directory when available.
 
+## Deploy with Supabase, Render, and Vercel
+
+The frontend is a Vite app for Vercel, the API is a FastAPI web service for Render, and Supabase provides PostgreSQL. The backend creates its tables and seeds the CollegeCompass dataset at startup.
+
+1. Create a Supabase project. In **Connect**, copy the PostgreSQL connection URI for the **Session pooler** and make sure it includes `sslmode=require`. Keep the URI private; it contains the database password.
+2. Import this GitHub repository into Vercel with the repository root as the project root. `vercel.json` configures the Vite build. Note the deployed Vercel origin (for example, `https://monicaed.vercel.app`).
+3. In Render, choose **New → Blueprint** and select this repository. `render.yaml` defines the FastAPI service. Set `DATABASE_URL` to the Supabase session-pooler URI and `FRONTEND_ORIGINS` to the exact Vercel origin, without a trailing slash. The API health check is available at `/api/health`.
+4. After the Render service is live, copy its HTTPS URL (for example, `https://monicaed-api.onrender.com`) into the Vercel project's `VITE_API_BASE_URL` environment variable for Production and Preview. Redeploy Vercel after setting it.
+
+`VITE_API_BASE_URL` may be left blank for local development; Vite then proxies `/api` requests to `http://localhost:8001`. The sample `.env.example` contains no credentials.
+
 Prediction estimates use the bundled historical cutoff dataset and are guidance only, not a guarantee of admission. College and course availability, eligibility, fees, and counselling rules should be confirmed with the institution and current counselling authority.

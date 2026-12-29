@@ -117,6 +117,9 @@ const flyerImages = [
 const metricField = { rank: 'air_rank', percentile: 'percentile', score: 'score' } as const;
 type Metric = keyof typeof metricField;
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') ?? '';
+const apiUrl = (path: string) => `${apiBaseUrl}${path}`;
+
 async function readApiResponse<T>(response: Response): Promise<T> {
   let data: unknown;
   try {
@@ -164,7 +167,7 @@ function App() {
   const [enquirySending, setEnquirySending] = useState(false);
 
   useEffect(() => {
-    fetch('/api/meta')
+    fetch(apiUrl('/api/meta'))
       .then((response) => readApiResponse<Meta>(response))
       .then((data) => {
         setMeta(data);
@@ -218,7 +221,7 @@ function App() {
     setLoading(true);
     try {
       const examRecord = { exam_code: examCode, exam_year: 2026, [metricField[metric]]: Number(metricValue) };
-      const response = await fetch('/api/predict', {
+      const response = await fetch(apiUrl('/api/predict'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -257,7 +260,7 @@ function App() {
     setEnquiryMessage('');
     setEnquirySending(true);
     try {
-      const response = await fetch('/api/enquiries', {
+      const response = await fetch(apiUrl('/api/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -446,7 +449,7 @@ function App() {
                   </article>;
                 })}{results.length === 0 && <p className="empty-results">No colleges match those filters. Try another search or chance tier.</p>}</div>
                 {results.length > visibleCount && <button className="show-more" type="button" onClick={() => setVisibleCount((count) => count + 8)}>Show 8 more colleges <span>{results.length - visibleCount} remaining</span><ArrowRight size={14} /></button>}
-                <div className="export-actions"><a href={`/api/predictions/${prediction.session_id}/export/pdf`}><Download size={14} /> Download PDF</a><a href={`/api/predictions/${prediction.session_id}/export/excel`}><FileSpreadsheet size={14} /> Download Excel</a></div>
+                <div className="export-actions"><a href={apiUrl(`/api/predictions/${prediction.session_id}/export/pdf`)}><Download size={14} /> Download PDF</a><a href={apiUrl(`/api/predictions/${prediction.session_id}/export/excel`)}><FileSpreadsheet size={14} /> Download Excel</a></div>
                 <div className="results-foot"><span>Indicative estimate based on available cutoff data.</span><a href="#contact">Discuss with a counsellor <ArrowRight size={14} /></a></div>
                 <details className="enquiry-box"><summary>Ask a counsellor to review these options <ArrowRight size={15} /></summary><form onSubmit={submitEnquiry}><div className="enquiry-grid"><input aria-label="Your name" required minLength={2} value={enquiryName} onChange={(event) => setEnquiryName(event.target.value)} placeholder="Your name" /><input aria-label="Phone number" required type="tel" value={enquiryPhone} onChange={(event) => setEnquiryPhone(event.target.value)} placeholder="Phone number" /><input aria-label="Email address" required type="email" value={enquiryEmail} onChange={(event) => setEnquiryEmail(event.target.value)} placeholder="Email address" /></div><button className="button button-ink enquiry-submit" type="submit" disabled={enquirySending}>{enquirySending ? 'Sending request…' : <>Request a call back <ArrowRight size={15} /></>}</button></form>{enquiryMessage && <p className="enquiry-message" role="status">{enquiryMessage}</p>}</details>
               </div>
