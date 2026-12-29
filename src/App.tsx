@@ -108,10 +108,10 @@ const collegeRegions = [
 ];
 
 const flyerImages = [
-  { src: '/images/monica-admission-open.jpeg', alt: 'Monica Education admission-open flyer listing MBA, BBA, B.Tech, diploma, hotel management, BCA, MCA, nursing, pharmacy and education courses.' },
-  { src: '/images/monica-course-guide.jpeg', alt: 'Monica Education course guide with admission guidance, scholarships and course categories.' },
-  { src: '/images/monica-college-options.jpeg', alt: 'Monica Education college options and admissions flyer with universities across India and abroad.' },
-  { src: '/images/monica-scholarship.jpeg', alt: 'Monica Education flyer about placement guidance, scholarship assistance and admissions.' },
+  { src: `${import.meta.env.BASE_URL}images/monica-admission-open.jpeg`, alt: 'Monica Education admission-open flyer listing MBA, BBA, B.Tech, diploma, hotel management, BCA, MCA, nursing, pharmacy and education courses.' },
+  { src: `${import.meta.env.BASE_URL}images/monica-course-guide.jpeg`, alt: 'Monica Education course guide with admission guidance, scholarships and course categories.' },
+  { src: `${import.meta.env.BASE_URL}images/monica-college-options.jpeg`, alt: 'Monica Education college options and admissions flyer with universities across India and abroad.' },
+  { src: `${import.meta.env.BASE_URL}images/monica-scholarship.jpeg`, alt: 'Monica Education flyer about placement guidance, scholarship assistance and admissions.' },
 ];
 
 const metricField = { rank: 'air_rank', percentile: 'percentile', score: 'score' } as const;
