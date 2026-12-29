@@ -6,6 +6,12 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql+psycopg2://a1989@localhost:5432/collegecompass",
 )
+if DATABASE_URL.startswith("postgresql+psycopg://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql+psycopg://",
+        "postgresql+psycopg2://",
+        1,
+    )
 
 engine = create_engine(
     DATABASE_URL,
